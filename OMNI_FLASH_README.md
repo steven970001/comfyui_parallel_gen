@@ -8,8 +8,8 @@ Google **Gemini Omni Flash**（`gemini-omni-flash-preview`）影片生成／對�
 
 | 版本 | 節點名稱 | 認證方式 | 適合情境 |
 |---|---|---|---|
-| AI Studio 版 | `SC Parallel - Gemini - Omni Flash - Submit/Collect` | 單一 API Key（字串） | 個人測試、快速上手，去 [Google AI Studio](https://ai.google.dev/) 建一把 key 就能用 |
-| Vertex AI 版 | `SC Parallel - Vertex - Omni Flash - Submit/Collect` | GCP Service Account JSON 金鑰 | 走公司 GCP 專案、企業計費/IAM 權控 |
+| AI Studio 版 | `Parallel Gen - Gemini - Omni Flash - Submit/Collect` | 單一 API Key（字串） | 個人測試、快速上手，去 [Google AI Studio](https://ai.google.dev/) 建一把 key 就能用 |
+| Vertex AI 版 | `Parallel Gen - Vertex - Omni Flash - Submit/Collect` | GCP Service Account JSON 金鑰 | 走公司 GCP 專案、企業計費/IAM 權控 |
 
 不確定要用哪個 → 先用 **AI Studio 版**，設定最少最快能測試。
 
@@ -32,7 +32,7 @@ Google **Gemini Omni Flash**（`gemini-omni-flash-preview`）影片生成／對�
     `previous_interaction_id`，做**連續多輪對話式編輯**，例如先換光線、再加雪、再換背景）
 
 若同時要跑多個 Omni Flash（或跟 Veo3.1／Azure 等其他節點）平行生成，把所有 Submit 節點
-接到 `SC Parallel - Job Sync` 節點，再接到各自的 Collect，可讓所有 API 請求真正同時送出。
+接到 `Parallel Gen - Job Sync` 節點，再接到各自的 Collect，可讓所有 API 請求真正同時送出。
 
 ---
 

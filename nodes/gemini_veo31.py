@@ -1,5 +1,5 @@
 """
-StudioCore Parallel - Gemini API - Veo 3.1 (Submit / Collect)
+Parallel Gen - Gemini API - Veo 3.1 (Submit / Collect)
 
 節點對（Lite 版）：
   [Veo 3.1 Lite Submit]  → job_id (STRING)
@@ -23,7 +23,7 @@ from ..utils.image_utils import (
 from ..utils.http_utils import make_request, download_file
 from ..utils.job_registry import JobRegistry
 
-logger = logging.getLogger("StudioCoreParallel")
+logger = logging.getLogger("ParallelGen")
 
 _registry = JobRegistry()
 
@@ -118,7 +118,7 @@ def _bg_veo31(
             out_dir = folder_paths.get_output_directory()
             ts = int(time.time())
             variant = "lite" if "lite" in model_id else "fast"
-            filename = f"sc_parallel_veo31_{variant}_{ts}.mp4"
+            filename = f"parallelgen_veo31_{variant}_{ts}.mp4"
             filepath = os.path.join(out_dir, filename)
             with open(filepath, "wb") as f:
                 f.write(video_bytes)
@@ -139,9 +139,9 @@ def _bg_veo31(
 # Node 1a: Veo 3.1 Lite Submit
 # ═══════════════════════════════════════════════════════════════════
 
-class StudioCoreParallelVeo31LiteSubmit:
+class ParallelGenVeo31LiteSubmit:
     """
-    StudioCore Parallel - Gemini API - Veo 3.1 Lite - Submit
+    Parallel Gen - Gemini API - Veo 3.1 Lite - Submit
     瞬間發出影片生成請求（720p / 1080p），在背景線程輪詢並下載。
     回傳 job_id 供 Collect 節點使用。
     """
@@ -180,7 +180,7 @@ class StudioCoreParallelVeo31LiteSubmit:
     RETURN_TYPES = ("STRING",)
     RETURN_NAMES = ("job_id",)
     FUNCTION = "submit"
-    CATEGORY = "StudioCore Parallel/Gemini API"
+    CATEGORY = "Parallel Gen/Gemini API"
     DESCRIPTION = "[STEP 1] 立刻發出 Veo 3.1 Lite 影片生成請求，背景平行執行，回傳 job_id"
 
     def submit(self, api_key, prompt, aspect_ratio, resolution, duration_seconds,
@@ -209,9 +209,9 @@ class StudioCoreParallelVeo31LiteSubmit:
 # Node 1b: Veo 3.1 Lite Collect
 # ═══════════════════════════════════════════════════════════════════
 
-class StudioCoreParallelVeo31LiteCollect:
+class ParallelGenVeo31LiteCollect:
     """
-    StudioCore Parallel - Gemini API - Veo 3.1 Lite - Collect
+    Parallel Gen - Gemini API - Veo 3.1 Lite - Collect
     等待 Veo 3.1 Lite Submit 任務完成，輸出影片幀 (IMAGE) 與路徑 (STRING)。
     IMAGE 輸出可直接連接 Video Combine (VHS) 節點。
     """
@@ -237,7 +237,7 @@ class StudioCoreParallelVeo31LiteCollect:
     RETURN_NAMES = ("images", "video_path")
     OUTPUT_NODE = True
     FUNCTION = "collect"
-    CATEGORY = "StudioCore Parallel/Gemini API"
+    CATEGORY = "Parallel Gen/Gemini API"
     DESCRIPTION = "[STEP 2] 等待並取回 Veo 3.1 Lite 影片，輸出全部影片幀(IMAGE) + 儲存路徑"
 
     def collect(self, job_id, collect_timeout=700):
@@ -252,9 +252,9 @@ class StudioCoreParallelVeo31LiteCollect:
 # Node 2a: Veo 3.1 Fast Submit
 # ═══════════════════════════════════════════════════════════════════
 
-class StudioCoreParallelVeo31FastSubmit:
+class ParallelGenVeo31FastSubmit:
     """
-    StudioCore Parallel - Gemini API - Veo 3.1 Fast - Submit
+    Parallel Gen - Gemini API - Veo 3.1 Fast - Submit
     瞬間發出影片生成請求（720p / 1080p / 4K），在背景線程輪詢並下載。
     """
 
@@ -292,7 +292,7 @@ class StudioCoreParallelVeo31FastSubmit:
     RETURN_TYPES = ("STRING",)
     RETURN_NAMES = ("job_id",)
     FUNCTION = "submit"
-    CATEGORY = "StudioCore Parallel/Gemini API"
+    CATEGORY = "Parallel Gen/Gemini API"
     DESCRIPTION = "[STEP 1] 立刻發出 Veo 3.1 Fast 影片生成請求，背景平行執行，回傳 job_id"
 
     def submit(self, api_key, prompt, aspect_ratio, resolution, duration_seconds,
@@ -319,9 +319,9 @@ class StudioCoreParallelVeo31FastSubmit:
 # Node 2b: Veo 3.1 Fast Collect
 # ═══════════════════════════════════════════════════════════════════
 
-class StudioCoreParallelVeo31FastCollect:
+class ParallelGenVeo31FastCollect:
     """
-    StudioCore Parallel - Gemini API - Veo 3.1 Fast - Collect
+    Parallel Gen - Gemini API - Veo 3.1 Fast - Collect
     等待 Veo 3.1 Fast Submit 任務完成，輸出影片幀 (IMAGE) 與路徑 (STRING)。
     """
 
@@ -345,7 +345,7 @@ class StudioCoreParallelVeo31FastCollect:
     RETURN_NAMES = ("images", "video_path")
     OUTPUT_NODE = True
     FUNCTION = "collect"
-    CATEGORY = "StudioCore Parallel/Gemini API"
+    CATEGORY = "Parallel Gen/Gemini API"
     DESCRIPTION = "[STEP 2] 等待並取回 Veo 3.1 Fast 影片，輸出全部影片幀(IMAGE) + 儲存路徑"
 
     def collect(self, job_id, collect_timeout=700):
@@ -361,15 +361,15 @@ class StudioCoreParallelVeo31FastCollect:
 # ═══════════════════════════════════════════════════════════════════
 
 NODE_CLASS_MAPPINGS = {
-    "SC_Parallel_Veo31Lite_Submit":   StudioCoreParallelVeo31LiteSubmit,
-    "SC_Parallel_Veo31Lite_Collect":  StudioCoreParallelVeo31LiteCollect,
-    "SC_Parallel_Veo31Fast_Submit":   StudioCoreParallelVeo31FastSubmit,
-    "SC_Parallel_Veo31Fast_Collect":  StudioCoreParallelVeo31FastCollect,
+    "ParallelGen_Veo31Lite_Submit":   ParallelGenVeo31LiteSubmit,
+    "ParallelGen_Veo31Lite_Collect":  ParallelGenVeo31LiteCollect,
+    "ParallelGen_Veo31Fast_Submit":   ParallelGenVeo31FastSubmit,
+    "ParallelGen_Veo31Fast_Collect":  ParallelGenVeo31FastCollect,
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "SC_Parallel_Veo31Lite_Submit":   "SC Parallel - Gemini - Veo 3.1 Lite - Submit 🚀",
-    "SC_Parallel_Veo31Lite_Collect":  "SC Parallel - Gemini - Veo 3.1 Lite - Collect 🎬",
-    "SC_Parallel_Veo31Fast_Submit":   "SC Parallel - Gemini - Veo 3.1 Fast - Submit 🚀",
-    "SC_Parallel_Veo31Fast_Collect":  "SC Parallel - Gemini - Veo 3.1 Fast - Collect ⚡",
+    "ParallelGen_Veo31Lite_Submit":   "Parallel Gen - Gemini - Veo 3.1 Lite - Submit 🚀",
+    "ParallelGen_Veo31Lite_Collect":  "Parallel Gen - Gemini - Veo 3.1 Lite - Collect 🎬",
+    "ParallelGen_Veo31Fast_Submit":   "Parallel Gen - Gemini - Veo 3.1 Fast - Submit 🚀",
+    "ParallelGen_Veo31Fast_Collect":  "Parallel Gen - Gemini - Veo 3.1 Fast - Collect ⚡",
 }

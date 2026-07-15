@@ -1,5 +1,5 @@
 """
-StudioCore Parallel - GCP Service Account 認證工具
+Parallel Gen - GCP Service Account 認證工具
 用 Service Account JSON 金鑰檔案換發／快取 Vertex AI OAuth2 Access Token。
 
 同一把金鑰檔案路徑的 Credentials 物件會被快取，效期內重複使用，
@@ -13,7 +13,7 @@ import threading
 from google.auth.transport.requests import Request
 from google.oauth2 import service_account
 
-logger = logging.getLogger("StudioCoreParallel")
+logger = logging.getLogger("ParallelGen")
 
 _SCOPES = ["https://www.googleapis.com/auth/cloud-platform"]
 

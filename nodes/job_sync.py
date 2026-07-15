@@ -1,5 +1,5 @@
 """
-StudioCore Parallel - Job Sync (同步閘)
+Parallel Gen - Job Sync (同步閘)
 
 核心節點：強制 ComfyUI 先執行完所有 Submit 節點，再開始任何 Collect 節點。
 
@@ -25,15 +25,15 @@ StudioCore Parallel - Job Sync (同步閘)
 import logging
 import time
 
-logger = logging.getLogger("StudioCoreParallel")
+logger = logging.getLogger("ParallelGen")
 
 # 支援的最大並行 slot 數
 MAX_SLOTS = 8
 
 
-class SCParallelJobSync:
+class ParallelGenJobSync:
     """
-    SC Parallel - Job Sync (同步閘)
+    Parallel Gen - Job Sync (同步閘)
     
     將多個 Submit 節點的 job_id 匯聚後原封不動輸出。
     本身不做任何運算，純粹建立依賴邊，
@@ -62,7 +62,7 @@ class SCParallelJobSync:
     RETURN_TYPES = tuple(["STRING"] * MAX_SLOTS)
     RETURN_NAMES = tuple([f"job_id_{i}" for i in range(1, MAX_SLOTS + 1)])
     FUNCTION = "sync"
-    CATEGORY = "StudioCore Parallel/Utils"
+    CATEGORY = "Parallel Gen/Utils"
     DESCRIPTION = (
         "🔗 同步閘：將所有 Submit 節點的 job_id 匯聚後直通輸出。\n"
         "用途是強制 ComfyUI 先執行完全部 Submit，再開始任何 Collect，\n"
@@ -85,9 +85,9 @@ class SCParallelJobSync:
 
 
 NODE_CLASS_MAPPINGS = {
-    "SC_Parallel_JobSync": SCParallelJobSync,
+    "ParallelGen_JobSync": ParallelGenJobSync,
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "SC_Parallel_JobSync": "SC Parallel - Job Sync (同步閘) 🔗",
+    "ParallelGen_JobSync": "Parallel Gen - Job Sync (同步閘) 🔗",
 }

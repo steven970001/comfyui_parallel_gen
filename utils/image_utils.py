@@ -1,5 +1,5 @@
 """
-StudioCore Parallel - 影像工具函式
+Parallel Gen - 影像工具函式
 ComfyUI IMAGE tensor <-> PIL Image <-> base64 的轉換，
 以及影片檔案解碼為 IMAGE tensor (N,H,W,C)。
 """
@@ -17,7 +17,7 @@ try:
 except ImportError:
     torch = None
 
-logger = logging.getLogger("StudioCoreParallel")
+logger = logging.getLogger("ParallelGen")
 
 
 def tensor_to_pil(tensor) -> Image.Image:

@@ -1,5 +1,5 @@
 """
-StudioCore Parallel - HTTP 工具函式
+Parallel Gen - HTTP 工具函式
 封裝 urllib 呼叫（無額外依賴），支援 JSON 請求、multipart 上傳與檔案下載。
 內建 429 / 503 自動重試 + 指數退避機制，適合高並發場景。
 """
@@ -12,7 +12,7 @@ import urllib.parse
 import urllib.request
 import uuid
 
-logger = logging.getLogger("StudioCoreParallel")
+logger = logging.getLogger("ParallelGen")
 
 # 重試設定
 MAX_RETRIES = 5              # 最多重試 5 次

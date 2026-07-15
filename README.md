@@ -1,4 +1,4 @@
-# StudioCore API Parallel Gen
+# Parallel Gen
 
 ComfyUI 自訂節點套件：把多家雲端 AI 生成服務（Azure OpenAI Foundry、Google Gemini API、
 Google Vertex AI）包裝成「**Submit / Collect**」節點對，讓多個雲端 API 請求可以**真正平行執行**，
@@ -20,7 +20,7 @@ Google Vertex AI）包裝成「**Submit / Collect**」節點對，讓多個雲�
 所有 API 請求會在背景執行緒真正同時進行；再由各自的 Collect 節點各自等待、各自取回結果。
 
 若要確保「全部 Submit 都送出後才開始等待任何一個 Collect」，可以搭配
-**`SC Parallel - Job Sync (同步閘)`** 節點：把所有 Submit 的 `job_id` 接進去，
+**`Parallel Gen - Job Sync (同步閘)`** 節點：把所有 Submit 的 `job_id` 接進去，
 它的輸出再接到各個 Collect，強制 ComfyUI 的執行順序先跑完所有 Submit。
 
 底層由 `utils/job_registry.py` 的全域 `JobRegistry`（單例、`ThreadPoolExecutor(max_workers=32)`）
@@ -34,15 +34,15 @@ Google Vertex AI）包裝成「**Submit / Collect**」節點對，讓多個雲�
 
 | 節點 | 用途 |
 |---|---|
-| `SC Parallel - Gemini - Veo 3.1 Lite - Submit/Collect` | Veo 3.1 Lite 文字/圖片生影片（720p/1080p） |
-| `SC Parallel - Gemini - Veo 3.1 Fast - Submit/Collect` | Veo 3.1 Fast 文字/圖片生影片（720p/1080p/4K） |
-| `SC Parallel - Gemini - Omni Flash - Submit/Collect` | **Omni Flash**：文字生影片、image-to-video、**影片對話式編輯**，三合一節點 |
+| `Parallel Gen - Gemini - Veo 3.1 Lite - Submit/Collect` | Veo 3.1 Lite 文字/圖片生影片（720p/1080p） |
+| `Parallel Gen - Gemini - Veo 3.1 Fast - Submit/Collect` | Veo 3.1 Fast 文字/圖片生影片（720p/1080p/4K） |
+| `Parallel Gen - Gemini - Omni Flash - Submit/Collect` | **Omni Flash**：文字生影片、image-to-video、**影片對話式編輯**，三合一節點 |
 
 ### Google Vertex AI（Service Account JSON 金鑰認證）
 
 | 節點 | 用途 |
 |---|---|
-| `SC Parallel - Vertex - Omni Flash - Submit/Collect` | 與上面 Omni Flash 功能相同，走企業 GCP 專案 / IAM 權控 |
+| `Parallel Gen - Vertex - Omni Flash - Submit/Collect` | 與上面 Omni Flash 功能相同，走企業 GCP 專案 / IAM 權控 |
 
 > Omni Flash 節點的完整介紹（輸入欄位、認證設定步驟、常見錯誤排查、模型限制、
 > 跨機器搬移注意事項）見 [`OMNI_FLASH_README.md`](./OMNI_FLASH_README.md)。
@@ -51,14 +51,14 @@ Google Vertex AI）包裝成「**Submit / Collect**」節點對，讓多個雲�
 
 | 節點 | 用途 |
 |---|---|
-| `SC Parallel - Azure - GPT Image 2 - Generate/Edit Submit/Collect` | Azure Foundry GPT-Image-2 文生圖 / 圖片編輯 |
-| `SC Parallel - Azure - GPT Image 1.5 - Generate/Edit Submit/Collect` | Azure Foundry GPT-Image-1.5 文生圖 / 圖片編輯 |
+| `Parallel Gen - Azure - GPT Image 2 - Generate/Edit Submit/Collect` | Azure Foundry GPT-Image-2 文生圖 / 圖片編輯 |
+| `Parallel Gen - Azure - GPT Image 1.5 - Generate/Edit Submit/Collect` | Azure Foundry GPT-Image-1.5 文生圖 / 圖片編輯 |
 
 ### 工具節點
 
 | 節點 | 用途 |
 |---|---|
-| `SC Parallel - Job Sync (同步閘) 🔗` | 匯集多個 Submit 節點的 `job_id`，強制平行送出後才進入 Collect 階段 |
+| `Parallel Gen - Job Sync (同步閘) 🔗` | 匯集多個 Submit 節點的 `job_id`，強制平行送出後才進入 Collect 階段 |
 
 ---
 
@@ -69,7 +69,7 @@ Google Vertex AI）包裝成「**Submit / Collect**」節點對，讓多個雲�
    ```
    pip install -r requirements.txt
    ```
-3. 重新啟動 ComfyUI，節點會出現在 `StudioCore Parallel/*` 分類底下。
+3. 重新啟動 ComfyUI，節點會出現在 `Parallel Gen/*` 分類底下。
 
 ## 認證方式一覽
 

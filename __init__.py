@@ -1,5 +1,5 @@
 """
-StudioCore API Parallel Gen
+Parallel Gen
 雲端 AI 服務的「非同步平行生成」ComfyUI 節點套件。
 
 每個 API 拆成兩個節點：
@@ -13,14 +13,14 @@ StudioCore API Parallel Gen
 
 import logging
 
-logger = logging.getLogger("StudioCoreParallel")
+logger = logging.getLogger("ParallelGen")
 
 from .nodes import (
-    azure_gpt_image2_parallel,
-    azure_gpt_image15_parallel,
-    gemini_veo31_parallel,
-    gemini_omniflash_parallel,
-    gemini_omniflash_vertex_parallel,
+    azure_gpt_image2,
+    azure_gpt_image15,
+    gemini_veo31,
+    gemini_omniflash,
+    gemini_omniflash_vertex,
     job_sync,
 )
 
@@ -28,11 +28,11 @@ NODE_CLASS_MAPPINGS = {}
 NODE_DISPLAY_NAME_MAPPINGS = {}
 
 _node_modules = [
-    azure_gpt_image2_parallel,
-    azure_gpt_image15_parallel,
-    gemini_veo31_parallel,
-    gemini_omniflash_parallel,
-    gemini_omniflash_vertex_parallel,
+    azure_gpt_image2,
+    azure_gpt_image15,
+    gemini_veo31,
+    gemini_omniflash,
+    gemini_omniflash_vertex,
     job_sync,
 ]
 
@@ -43,6 +43,6 @@ for module in _node_modules:
 __all__ = ["NODE_CLASS_MAPPINGS", "NODE_DISPLAY_NAME_MAPPINGS"]
 
 logger.info(
-    f"[StudioCore Parallel] Loaded {len(NODE_CLASS_MAPPINGS)} nodes: "
+    f"[Parallel Gen] Loaded {len(NODE_CLASS_MAPPINGS)} nodes: "
     + ", ".join(NODE_CLASS_MAPPINGS.keys())
 )

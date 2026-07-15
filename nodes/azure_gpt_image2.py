@@ -1,5 +1,5 @@
 """
-StudioCore Parallel - Azure Foundry - GPT Image 1.5 (Submit / Collect)
+Parallel Gen - Azure Foundry - GPT Image 2 (Submit / Collect)
 
 節點對：
   [Generate Submit]  → job_id (STRING)
@@ -25,7 +25,7 @@ from ..utils.image_utils import (
 from ..utils.http_utils import make_request, make_multipart_request
 from ..utils.job_registry import JobRegistry
 
-logger = logging.getLogger("StudioCoreParallel")
+logger = logging.getLogger("ParallelGen")
 
 _registry = JobRegistry()
 
@@ -42,7 +42,7 @@ def _base_url(endpoint_url: str) -> str:
     從 endpoint_url 中只保留 scheme + host（自動去除多餘的 path / query string）。
     允許使用者貼入完整的 API URL 也能正常運作。
     例：
-      https://xxx.azure.com/openai/deployments/gpt-image-1.5/images/generations?api-version=2024-02-01
+      https://xxx.azure.com/openai/deployments/gpt-image-2/images/generations?api-version=2024-02-01
       → https://xxx.azure.com
     """
     parsed = urlparse(endpoint_url.strip())
@@ -115,9 +115,9 @@ def _bg_edit(api_key, url, fields, image_bytes, mask_bytes):
 # Node 1a: Generate Submit
 # ═══════════════════════════════════════════════════════════════════
 
-class StudioCoreParallelAzure15GenSubmit:
+class ParallelGenAzureGenSubmit:
     """
-    StudioCore Parallel - Azure Foundry - GPT Image 1.5 - Generate Submit
+    Parallel Gen - Azure Foundry - GPT Image 2 - Generate Submit
     瞬間發出生成請求並回傳 job_id，不等待 API 完成。
     """
 
@@ -150,7 +150,7 @@ class StudioCoreParallelAzure15GenSubmit:
                 "n": ("INT", {"default": 1, "min": 1, "max": 4, "step": 1}),
             },
             "optional": {
-                "deployment_name": ("STRING", {"default": "gpt-image-1.5", "multiline": False}),
+                "deployment_name": ("STRING", {"default": "gpt-image-2", "multiline": False}),
                 "api_version": ("STRING", {
                     "default": AZURE_API_VERSION_GENERATE,
                     "multiline": False,
@@ -162,11 +162,11 @@ class StudioCoreParallelAzure15GenSubmit:
     RETURN_TYPES = ("STRING",)
     RETURN_NAMES = ("job_id",)
     FUNCTION = "submit"
-    CATEGORY = "StudioCore Parallel/Azure Foundry"
+    CATEGORY = "Parallel Gen/Azure Foundry"
     DESCRIPTION = "[STEP 1] 立刻發出 Azure GPT-Image-2 生成請求，背景平行執行，回傳 job_id 給 Collect 節點"
 
     def submit(self, api_key, endpoint_url, prompt, size, quality, output_format,
-               output_compression, n, deployment_name="gpt-image-1.5",
+               output_compression, n, deployment_name="gpt-image-2",
                api_version=AZURE_API_VERSION_GENERATE):
         if not api_key.strip():
             raise ValueError("請提供 Azure API Key！")
@@ -188,9 +188,9 @@ class StudioCoreParallelAzure15GenSubmit:
 # Node 1b: Generate Collect
 # ═══════════════════════════════════════════════════════════════════
 
-class StudioCoreParallelAzure15GenCollect:
+class ParallelGenAzureGenCollect:
     """
-    StudioCore Parallel - Azure Foundry - GPT Image 1.5 - Generate Collect
+    Parallel Gen - Azure Foundry - GPT Image 2 - Generate Collect
     等待 Submit 節點的任務完成，輸出 IMAGE。
     """
 
@@ -214,7 +214,7 @@ class StudioCoreParallelAzure15GenCollect:
     RETURN_TYPES = ("IMAGE",)
     RETURN_NAMES = ("image",)
     FUNCTION = "collect"
-    CATEGORY = "StudioCore Parallel/Azure Foundry"
+    CATEGORY = "Parallel Gen/Azure Foundry"
     DESCRIPTION = "[STEP 2] 等待並取回 Azure GPT-Image-2 生成結果，輸出 IMAGE"
 
     def collect(self, job_id, collect_timeout=900):
@@ -233,9 +233,9 @@ class StudioCoreParallelAzure15GenCollect:
 # Node 2a: Edit Submit
 # ═══════════════════════════════════════════════════════════════════
 
-class StudioCoreParallelAzure15EditSubmit:
+class ParallelGenAzureEditSubmit:
     """
-    StudioCore Parallel - Azure Foundry - GPT Image 1.5 - Edit Submit
+    Parallel Gen - Azure Foundry - GPT Image 2 - Edit Submit
     瞬間發出圖片編輯請求（含可選遮罩），背景平行執行，回傳 job_id。
     """
 
@@ -266,7 +266,7 @@ class StudioCoreParallelAzure15EditSubmit:
             },
             "optional": {
                 "mask": ("IMAGE", {"tooltip": "遮罩圖片（選填）"}),
-                "deployment_name": ("STRING", {"default": "gpt-image-1.5", "multiline": False}),
+                "deployment_name": ("STRING", {"default": "gpt-image-2", "multiline": False}),
                 "api_version": ("STRING", {
                     "default": AZURE_API_VERSION_EDIT,
                     "multiline": False,
@@ -278,11 +278,11 @@ class StudioCoreParallelAzure15EditSubmit:
     RETURN_TYPES = ("STRING",)
     RETURN_NAMES = ("job_id",)
     FUNCTION = "submit"
-    CATEGORY = "StudioCore Parallel/Azure Foundry"
+    CATEGORY = "Parallel Gen/Azure Foundry"
     DESCRIPTION = "[STEP 1] 立刻發出 Azure GPT-Image-2 編輯請求，背景平行執行，回傳 job_id"
 
     def submit(self, api_key, endpoint_url, image, prompt, size, quality, n,
-               mask=None, deployment_name="gpt-image-1.5",
+               mask=None, deployment_name="gpt-image-2",
                api_version=AZURE_API_VERSION_EDIT):
         if not api_key.strip():
             raise ValueError("請提供 Azure API Key！")
@@ -312,9 +312,9 @@ class StudioCoreParallelAzure15EditSubmit:
 # Node 2b: Edit Collect
 # ═══════════════════════════════════════════════════════════════════
 
-class StudioCoreParallelAzure15EditCollect:
+class ParallelGenAzureEditCollect:
     """
-    StudioCore Parallel - Azure Foundry - GPT Image 1.5 - Edit Collect
+    Parallel Gen - Azure Foundry - GPT Image 2 - Edit Collect
     等待 Edit Submit 任務完成，輸出 IMAGE。
     """
 
@@ -337,7 +337,7 @@ class StudioCoreParallelAzure15EditCollect:
     RETURN_TYPES = ("IMAGE",)
     RETURN_NAMES = ("image",)
     FUNCTION = "collect"
-    CATEGORY = "StudioCore Parallel/Azure Foundry"
+    CATEGORY = "Parallel Gen/Azure Foundry"
     DESCRIPTION = "[STEP 2] 等待並取回 Azure GPT-Image-2 編輯結果，輸出 IMAGE"
 
     def collect(self, job_id, collect_timeout=900):
@@ -357,15 +357,15 @@ class StudioCoreParallelAzure15EditCollect:
 # ═══════════════════════════════════════════════════════════════════
 
 NODE_CLASS_MAPPINGS = {
-    "SC_Parallel_Azure15_GenSubmit":   StudioCoreParallelAzure15GenSubmit,
-    "SC_Parallel_Azure15_GenCollect":  StudioCoreParallelAzure15GenCollect,
-    "SC_Parallel_Azure15_EditSubmit":  StudioCoreParallelAzure15EditSubmit,
-    "SC_Parallel_Azure15_EditCollect": StudioCoreParallelAzure15EditCollect,
+    "ParallelGen_Azure_GenSubmit":   ParallelGenAzureGenSubmit,
+    "ParallelGen_Azure_GenCollect":  ParallelGenAzureGenCollect,
+    "ParallelGen_Azure_EditSubmit":  ParallelGenAzureEditSubmit,
+    "ParallelGen_Azure_EditCollect": ParallelGenAzureEditCollect,
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "SC_Parallel_Azure15_GenSubmit":   "SC Parallel - Azure - GPT Image 1.5 - Generate Submit 🚀",
-    "SC_Parallel_Azure15_GenCollect":  "SC Parallel - Azure - GPT Image 1.5 - Generate Collect 🖼️",
-    "SC_Parallel_Azure15_EditSubmit":  "SC Parallel - Azure - GPT Image 1.5 - Edit Submit 🚀",
-    "SC_Parallel_Azure15_EditCollect": "SC Parallel - Azure - GPT Image 1.5 - Edit Collect ✏️",
+    "ParallelGen_Azure_GenSubmit":   "Parallel Gen - Azure - GPT Image 2 - Generate Submit 🚀",
+    "ParallelGen_Azure_GenCollect":  "Parallel Gen - Azure - GPT Image 2 - Generate Collect 🖼️",
+    "ParallelGen_Azure_EditSubmit":  "Parallel Gen - Azure - GPT Image 2 - Edit Submit 🚀",
+    "ParallelGen_Azure_EditCollect": "Parallel Gen - Azure - GPT Image 2 - Edit Collect ✏️",
 }

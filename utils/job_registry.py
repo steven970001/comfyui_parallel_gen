@@ -1,5 +1,5 @@
 """
-StudioCore Parallel - Job Registry
+Parallel Gen - Job Registry
 全域單例，管理所有非同步 API 任務的 Future 物件。
 
 使用 ThreadPoolExecutor 讓所有 API 請求真正平行運行於背景線程，
@@ -12,7 +12,7 @@ import logging
 import threading
 import uuid
 
-logger = logging.getLogger("StudioCoreParallel")
+logger = logging.getLogger("ParallelGen")
 
 
 class JobRegistry:
@@ -30,12 +30,12 @@ class JobRegistry:
                 # 最多同時 32 個背景 API 請求
                 inst._executor = concurrent.futures.ThreadPoolExecutor(
                     max_workers=32,
-                    thread_name_prefix="StudioCoreParallel",
+                    thread_name_prefix="ParallelGen",
                 )
                 inst._jobs: dict[str, concurrent.futures.Future] = {}
                 inst._jobs_lock = threading.Lock()
                 cls._instance = inst
-                logger.info("[StudioCoreParallel] JobRegistry initialized (max_workers=32)")
+                logger.info("[ParallelGen] JobRegistry initialized (max_workers=32)")
         return cls._instance
 
     def submit(self, fn, *args, **kwargs) -> str:
@@ -49,7 +49,7 @@ class JobRegistry:
         with self._jobs_lock:
             self._jobs[job_id] = future
 
-        logger.info(f"[StudioCoreParallel] Job submitted: {job_id} | Active jobs: {len(self._jobs)}")
+        logger.info(f"[ParallelGen] Job submitted: {job_id} | Active jobs: {len(self._jobs)}")
         return job_id
 
     def collect(self, job_id: str, timeout: float = 1800):
@@ -63,16 +63,16 @@ class JobRegistry:
 
         if future is None:
             raise ValueError(
-                f"[StudioCoreParallel] Job ID '{job_id}' not found. "
+                f"[ParallelGen] Job ID '{job_id}' not found. "
                 "Make sure you connected the correct Submit node's job_id output."
             )
 
-        logger.info(f"[StudioCoreParallel] Waiting for job: {job_id}")
+        logger.info(f"[ParallelGen] Waiting for job: {job_id}")
         try:
             result = future.result(timeout=timeout)
         except concurrent.futures.TimeoutError:
             raise TimeoutError(
-                f"[StudioCoreParallel] Job '{job_id}' timed out after {timeout}s."
+                f"[ParallelGen] Job '{job_id}' timed out after {timeout}s."
             )
         except Exception as e:
             # 讓錯誤繼續往上拋，讓 ComfyUI 顯示
@@ -82,7 +82,7 @@ class JobRegistry:
         with self._jobs_lock:
             self._jobs.pop(job_id, None)
 
-        logger.info(f"[StudioCoreParallel] Job collected: {job_id}")
+        logger.info(f"[ParallelGen] Job collected: {job_id}")
         return result
 
     def status(self) -> dict:
